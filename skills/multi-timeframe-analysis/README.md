@@ -1,8 +1,10 @@
 # 多周期分析
 
-用于 Codex 的中文 skill，结合周线背景、日线主结构与 60 分钟辅助确认，研究股票和 ETF 的波段机会。默认按新做多、持有 1—3 个月分析，可按用户目标调整。
+用于 Codex 的中文 skill，结合周线背景、日线主结构与 60 分钟辅助确认，研究股票和 ETF 的波段机会。按目标选择周期，默认 1—3 个月。先中性判断结构，再讨论持有与新增仓位。方向未给时按新做多机会评估。
 
-## 安装
+## 安装与更新
+
+请保留完整技能目录，包括判断规则、图表规范和离线核对脚本。已有同名技能时，更新前先比较并备份本地改动。
 
 把下面这句话发给你自己的 Codex。
 
@@ -28,6 +30,8 @@ python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-
 
 也可以提供已有仓位、成本、计划持仓时间和具体问题，调整观察尺度与条件。
 
+例如，“上次约定日收盘高于前高才触发，今天只有小时线站上。请先复核原条件，再区分持有和加仓，给出改变判断的证据。”复核时需要原方案及对应区间的数据。每次分析留存工作记录，不会在后台持续监控。
+
 ## MACD 标注内容
 
 - 三个周期默认都带 MACD 面板，标明参数、零轴、DIF、DEA、柱体定义及最新数值。
@@ -47,10 +51,12 @@ python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-
 ## 文件
 
 - [SKILL.md](SKILL.md) 为技能入口。
+- [判断与复核](references/decision-rules.md) 说明主结构与局部触发、替代解释、参与位置和旧方案复核。
+- [脚本说明](references/structure-audit.md) 提供 [Python 核对工具](scripts/structure_audit.py) 的数据格式和适用范围。
 - [MACD 研判与标注](references/macd-annotations.md) 说明对应关系、微小交叉、峰谷比较与检查方法。
 - [数据与来源核验](references/data-and-sources.md) 说明行情口径、聚合与计算约定。
 - [图表与交付规范](references/charts-and-delivery.md) 说明默认图组、视觉检查和完整输出。
 
 ## 验证范围
 
-本次发布检查技能结构、引用路径、界面元数据及安装目录布局。KO 图表迭代用于明确标注要求，跨标的研究效果与策略表现仍需进一步验证。
+结构核对只描述当时可见的价格事实和给定条件的状态。选点窗口用于检查敏感性，脚本不提供最优参数、成交保证或收益预测。交易表现需另做含成本与样本外数据的测试。

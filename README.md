@@ -76,11 +76,13 @@ codex plugin add touyan-analysis-agent@jidubiji-research
 
 ## 多周期分析 skill
 
-[多周期分析](skills/multi-timeframe-analysis/) 支持股票与 ETF 的周线、日线、60 分钟联动分析，完整展示价格与 MACD 对齐标注、动量峰谷比较、关键区域和条件式观察方案。
+[多周期分析](skills/multi-timeframe-analysis/) 联动股票与 ETF 的周线、日线和 60 分钟图，展示价格与 MACD 对齐标注，解释不同周期的分歧和最强反证，分别评估持有、新开仓与失效条件。
+
+随技能提供[离线结构核对脚本](skills/multi-timeframe-analysis/references/structure-audit.md)，可核实拐点最早确认时间，并按原先约定的收盘条件复核历史方案。脚本仅依赖 Python 3.9 及以上版本的标准库，行情由使用者提供。
 
 把下面这句话发给自己的 Codex 即可安装。
 
-> 请使用 skill-installer 从 https://github.com/Jidubiji/touyan-analysis-agent/tree/main/skills/multi-timeframe-analysis 安装 multi-timeframe-analysis，完成后告诉我如何调用。
+> 请使用 skill-installer 从 https://github.com/Jidubiji/touyan-analysis-agent/tree/main/skills/multi-timeframe-analysis 安装 multi-timeframe-analysis。已有同名技能时，先比较差异，保留本地改动。完成后告诉我如何调用。
 
 使用示例为 `使用 $multi-timeframe-analysis 完整分析 KO，计划持仓 1—3 个月，展示三个周期的价格与 MACD 对齐标注图。`
 
